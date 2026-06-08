@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bites Restaurant</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff;
+            color: #222;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Navbar */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: #d89c2d;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #222;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart {
+            width: 45px;
+            height: 45px;
+            background: #d89c2d;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .reserve-btn {
+            background: #d89c2d;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        /* Heading */
+
+        .heading {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .heading h1 {
+            font-size: 42px;
+        }
+
+        /* Categories */
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .categories button {
+            padding: 10px 25px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .categories .active {
+            background: #d89c2d;
+            color: white;
+        }
+
+        /* Menu Grid */
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        .card {
+            text-align: center;
+            background-color: whitesmoke;
+            border-radius: 10px;
+            height: 320px;
+            margin-top: 25px;
+        }
+
+        .card img:hover {
+            transition: 2s ease;
+            transform: scale(1.1);
+        }
+
+        .card img {
+            width: 180px;
+            height: 120px;
+            object-fit: cover;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            margin: 15px 0 8px;
+        }
+
+        .stars {
+            color: #d89c2d;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .price-row {
+            display: flex;
+            margin-left: 10px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            border: 1px solid #ddd;
+            background: #fff;
+            margin-right: 10px;
+
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #d89c2d;
+            border-radius: 30px;
+            color: white;
+        }
+
+        /* Footer */
+
+        footer {
+            margin-top: 70px;
+            border-top: 5px solid #ddd;
+            padding: 40px 0;
+
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-content ul {
+            list-style: none;
+        }
+
+        .footer-content ul li {
+            margin: 10px 0;
+        }
+
+        .footer-content ul li a {
+            text-decoration: none;
+            color: #555;
+        }
+
+        .newsletter {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid whitesmoke;
+        }
+
+        .newsletter button {
+            background: #d89c2d;
+            border-radius: 40px;
+            color: white;
+            border: none;
+            width: 40px;
+        }
+
+        .social {
+            margin-top: 15px;
+
+        }
+
+        .social i {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+
+        @media(max-width:992px) {
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <nav>
+
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>Bites</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Menu</a></li>
+                <li><a href="#">Reviews</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contacts</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <div class="cart">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <button class="reserve-btn">Reserve Table</button>
+            </div>
+
+        </nav>
+
+        <div class="heading">
+            <h1>Our Regular Menu Pack</h1>
+        </div>
+
+        <div class="categories">
+            <button>Special Food</button>
+            <button>Mexican</button>
+            <button class="active">Italian</button>
+            <button>Japanese</button>
+            <button>Drinks</button>
+            <button>Lunch</button>
+            <button>More Item +</button>
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400" alt="">
+                <h3>Pasta</h3>
+                <div class="stars">★★★★★</div>
+                <p>Pasta is a type of food typically made from dough.</p>
+                <div class="price-row">
+                    <span class="price">$35.00</span>
+                    <button class="add-btn">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://media.istockphoto.com/id/182752085/photo/french-fries-in-bowl.jpg?s=612x612&w=0&k=20&c=d0yDbcT2HRR4yKQxs64KV77H48PtHKpLbp8z86uV3g0="
+                    alt="">
+                <h3>French Fries</h3>
+                <div class="stars">★★★★★</div>
+                <p>Crispy golden french fries served hot. dought</p>
+                <div class="price-row">
+                    <span class="price">$55.00</span>
+                    <button class="add-btn">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://t4.ftcdn.net/jpg/05/98/94/63/360_F_598946350_WWQDcfFsyhoI3XzUzUE7EQVmjn48HukI.jpg"
+                    alt="">
+                <h3>Chicken Shawarma</h3>
+                <div class="stars">★★★★★</div>
+                <p>Fresh shawarma with delicious fillings. dought</p>
+                <div class="price-row">
+                    <span class="price">$35.68</span>
+                    <button class="add-btn">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://img.freepik.com/premium-photo/fish-curry-seer-fish-curry-traditional-indian-fish-curry-kerala-special-dish-arranged-white-bowl-garnished-with-curry-leaves-white-background_527904-1989.jpg"
+                    alt="">
+                <h3>Fish Curry</h3>
+                <div class="stars">★★★★★</div>
+                <p>Traditional spicy fish curry. filling dought the spicy</p>
+                <div class="price-row">
+                    <span class="price">$35.98</span>
+                    <button class="add-btn">Add To Cart</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="menu-grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400" alt="">
+                <h3>Pasta</h3>
+                <div class="stars">★★★★★</div>
+                <p>Pasta is a type of food typically made from dough.</p>
+                <div class="price-row">
+                    <span class="price">$35.00</span>
+                    <button class="add-btn">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://media.istockphoto.com/id/182752085/photo/french-fries-in-bowl.jpg?s=612x612&w=0&k=20&c=d0yDbcT2HRR4yKQxs64KV77H48PtHKpLbp8z86uV3g0="
+                    alt="">
+                <h3>French Fries</h3>
+                <div class="stars">★★★★★</div>
+                <p>Crispy golden french fries served hot. dought</p>
+                <div class="price-row">
+                    <span class="price">$55.00</span>
+                    <button class="add-btn">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://t4.ftcdn.net/jpg/05/98/94/63/360_F_598946350_WWQDcfFsyhoI3XzUzUE7EQVmjn48HukI.jpg"
+                    alt="">
+                <h3>Chicken Shawarma</h3>
+                <div class="stars">★★★★★</div>
+                <p>Fresh shawarma with delicious fillings. dought</p>
+                <div class="price-row">
+                    <span class="price">$35.68</span>
+                    <button class="add-btn">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://img.freepik.com/premium-photo/fish-curry-seer-fish-curry-traditional-indian-fish-curry-kerala-special-dish-arranged-white-bowl-garnished-with-curry-leaves-white-background_527904-1989.jpg"
+                    alt="">
+                <h3>Fish Curry</h3>
+                <div class="stars">★★★★★</div>
+                <p>Traditional spicy fish curry. filling dought the spicy</p>
+                <div class="price-row">
+                    <span class="price">$35.00</span>
+                    <button class="add-btn">Add To Cart</button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <footer>
+
+            <div class="footer-content">
+
+                <div>
+                    <h3>Subscribe Our Newsletter</h3>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Enter Your Email">
+                        <button>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="social">
+                        <i class="fab fa-facebook" style="font-size: 25px;"></i>
+                        <i class="fab fa-twitter" style="font-size: 25px;"></i>
+                        <i class="fab fa-instagram"
+                            style="background-color: chocolate; border-radius:10px; font-size: 25px;"></i>
+                        <i class="fab fa-youtube" style="font-size: 25px;"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Service</h3>
+                    <ul>
+                        <li><a href="#">Online Order</a></li>
+                        <li><a href="#">Reservation</a></li>
+                        <li><a href="#">Foodies Place</a></li>
+                        <li><a href="#">24/7 Service</a></li>
+                        <li><a href="#">Super Chef's</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Menu</a></li>
+                        <li><a href="#">Reviews</a></li>
+                        <li><a href="#">Blogs</a></li>
+                        <li><a href="#">Reserve Taste</a></li>
+                        <li><a href="#">Order feedback</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>About</h3>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Benefits</a></li>
+                        <li><a href="#">Career</a></li>
+                        <li><a href="#">Our Credit</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
